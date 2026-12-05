@@ -1,0 +1,52 @@
+name: 更新 GitHub 主页统计卡片
+
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 生成 GitHub 统计卡
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: >-
+            {"locale":"cn","custom_title":"Github漫游数据","line_height":21,
+             "show_icons":true,"rank_icon":"default","include_all_commits":true}
+          path: profile/stats.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: 生成常用语言卡
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: >-
+            {"locale":"cn","custom_title":"常用语言","langs_count":6,"layout":"compact"}
+          path: profile/top-langs.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: 保存更新后的卡片
+        run: |
+          git add -- profile/stats.svg profile/top-langs.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '更新主页统计卡片'
+          git push
