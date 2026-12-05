@@ -44,8 +44,8 @@
 <!--
 <p align="center">[![AlbertZhang's WakaTime stats](https://github-readme-stats.vercel.app/api/wakatime?username=AlbertZhang)](https://github.com/anuraghazra/github-readme-stats)</p>
 -->
-<img height="160px" align="left" src="https://github-readme-stats.vercel.app/api?username=zhanghan-13&amp;locale=cn&amp;line_height=21&amp;show_icons=true&amp;rank_icon=default&amp;include_all_commits=true&amp;custom_title=Github漫游数据" alt="zhanghan-13 的 GitHub 统计"/>
-<img height="160px" align="left" src="https://github-readme-stats.vercel.app/api/top-langs/?username=zhanghan-13&amp;locale=cn&amp;line_height=33&amp;langs_count=6&amp;layout=compact&amp;custom_title=常用语言" alt="zhanghan-13 的常用编程语言"/>
+<img height="160px" align="left" src="./profile/stats.svg" alt="zhanghan-13 的 GitHub 统计"/>
+<img height="160px" align="left" src="./profile/top-langs.svg" alt="zhanghan-13 的常用编程语言"/>
 
 
 
